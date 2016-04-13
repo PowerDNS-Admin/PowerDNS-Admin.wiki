@@ -11,7 +11,7 @@ This guide was built using a Ubuntu 14.04 Server edition installation with only 
 - libssl-dev
 
 ### Database preparation
-Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](Prepare-MySQL-or-MariaDB-Database-for-PowerDNS-Admin.md) guide to get your database ready.
+Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](../Prepare-MySQL-or-MariaDB-Database-for-PowerDNS-Admin) guide to get your database ready.
  
 ### Step-by-step installation
 1. ivan@ubuntu:~$ `sudo apt-get install git python-pip python-dev libmysqlclient-dev libsasl2-dev libldap2-dev libssl-dev`
