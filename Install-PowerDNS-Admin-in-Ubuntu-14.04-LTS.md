@@ -26,10 +26,10 @@ Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](Prepare-MySQL-
   * The most important options to change in ``config.py`` are
   * `PORT = 9393` defines port number on which PowerDNS-Admin will run on
   * `SQLALCHEMY_DATABASE_URI = 'mysql://root:123456@192.168.59.103/pdns'` defines the connection to your database
-    * replace `root` with your database username
-    * replace `123456` with your database password
+    * replace `root` with your database username, if you followed the preparation guide this will be `pdnsadminuser`
+    * replace `123456` with your database password, if you followed the preparation guide this will be `p4ssw0rd`
     * replace `192.168.59.103` with your database hostname or IP address
-    * replace `pdns` with your database name
+    * replace `pdns` with your database name, if you followed the preparation guide this will be `powerdnsadmin`
   * `PDNS_STATS_URL = http://172.16.214.131:8081` defines where your PowerDNS server API can be located
   * `PDNS_API_KEY = 'you never know'` defines your PowerDNS API key
     * This need to be the same as the `experimental-api-key` setting in your PowerDNS `pdns.conf` file
