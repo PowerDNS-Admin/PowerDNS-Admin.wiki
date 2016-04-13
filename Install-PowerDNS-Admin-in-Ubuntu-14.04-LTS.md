@@ -11,7 +11,7 @@ This guide was built using a Ubuntu 14.04 Server edition installation with only 
 - libssl-dev
 
 ### Database preparation
-Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](../Prepare-MySQL-or-MariaDB-Database-for-PowerDNS-Admin) guide to get your database ready.
+Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](Prepare-MySQL-or-MariaDB-Database-for-PowerDNS-Admin) guide to get your database ready.
  
 ### Step-by-step installation
 1. ivan@ubuntu:~$ `sudo apt-get install git python-pip python-dev libmysqlclient-dev libsasl2-dev libldap2-dev libssl-dev`
@@ -41,11 +41,11 @@ PowerDNS-Admin does not come with an Administrator user built in, the first crea
 
 1. Open http://127.0.0.1:9393 (or your server address) in your browser
 
-  ![Index](../images/webui/index.jpg?raw=true)
+  ![Index](images/webui/index.jpg?raw=true)
 2. Click `Create an  account`
 3. Fill in the form and hit Submit
 
-  ![Create an account](../images/webui/create.jpg?raw=true)
+  ![Create an account](images/webui/create.jpg?raw=true)
 4. Sign in as the new Administrator user
 
-  ![Login](../images/webui/login.jpg?raw=true)
+  ![Login](images/webui/login.jpg?raw=true)
