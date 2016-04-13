@@ -1,4 +1,3 @@
-### Foreword
 This guide was built using a Ubuntu 14.04 Server edition installation with only the "SSH Server" checked as part of the installation. This should represent a very bare bones Ubuntu install and should apply to most users.
 
 ### Pre-requisites:
@@ -6,10 +5,38 @@ This guide was built using a Ubuntu 14.04 Server edition installation with only 
 - python
 - python-pip
 - python-dev
+- libmysqlclient-dev (or libmariadbclient-dev if you are using MariaDB)
+- libsasl2-dev 
+- libldap2-dev 
+- libssl-dev
  
-### Step-by-step
-1. ivan@ubuntu:~$ `sudo apt-get install git python-pip`
-2. ivan@ubuntu:~$ `git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git`
-3. ivan@ubuntu:~$ `cd PowerDNS-Admin`
+### Step-by-step installation
+1. ivan@ubuntu:~$ `sudo apt-get install git python-pip python-dev libmysqlclient-dev libsasl2-dev libldap2-dev libssl-dev`
+2. ivan@ubuntu:~$ `sudo pip install virtualenv`
+3. ivan@ubuntu:~$ `git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git`
+4. ivan@ubuntu:~$ `cd PowerDNS-Admin`
+5. ivan@ubuntu:~$ `virtualenv flask`
+6. ivan@ubuntu:~$ `source ./flask/bin/activate`
+7. ivan@ubuntu:~$ `pip install -r requirements.txt`
+8. ivan@ubuntu:~$ `cp config_template.py config.py`
+9. ivan@ubuntu:~$ `vim config.py` or use your favorite editor
+  * The most important options to change in ``config.py`` are
+  * `PORT = 9393` defines port number on which PowerDNS-Admin will run on
+  * `SQLALCHEMY_DATABASE_URI = 'mysql://root:123456@192.168.59.103/pdns'` defines the connection to your database
+    * replace `root` with your database username
+    * replace `123456` with your database password
+    * replace `192.168.59.103` with your database hostname or IP address
+    * replace `pdns` with your database name
+  * `PDNS_STATS_URL = http://172.16.214.131:8081` defines where your PowerDNS server API can be located
+  * `PDNS_API_KEY = 'you never know'` defines your PowerDNS API key
+    * This need to be the same as the `experimental-api-key` setting in your PowerDNS `pdns.conf` file
+10. ivan@ubuntu:~$ `./create_db.py`
+11. ivan@ubuntu:~$ `./run.py`
 
-5. ivan@ubuntu:~$ `pip install flask`
+### Creating your first user
+PowerDNS-Admin does not come with an Administrator user built in, the first created user will become an Administrator automatically.
+
+1. Open http://<your server address>:9393 (9393 is what I set `PORT` to in `config.py`) in your browser
+2. Click `Create an  account`
+3. Fill in the form and hit Submit
+4. This user is now an Administrator
