@@ -36,10 +36,13 @@ This guide was built using a Ubuntu 14.04 Server edition installation with only 
 ### Creating the first user
 PowerDNS-Admin does not come with an Administrator user built in, the first created user will become an Administrator automatically.
 
-1. Open http://<your server address>:9393 (9393 is what I set `PORT` to in `config.py`) in your browser
-  ![Index][(/images/webui/index.jpg?raw=true)
+1. Open http://127.0.0.1:9393 (or your server address) in your browser
+
+  ![Index](../images/webui/index.jpg?raw=true)
 2. Click `Create an  account`
 3. Fill in the form and hit Submit
-![Create an account][(/images/webui/create.jpg?raw=true)
-4. Login as the new Administrator user
-![Login][(/images/webui/login.jpg?raw=true)
+
+  ![Create an account](../images/webui/create.jpg?raw=true)
+4. Sign in as the new Administrator user
+
+  ![Login](../images/webui/login.jpg?raw=true)
