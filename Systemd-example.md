@@ -1,0 +1,24 @@
+Following is an example showing how to run PowerDNS-Admin with systemd
+
+Create new systemd service file:
+
+`$ sudo vim /etc/systemd/system/powerdns-admin.service`
+
+```
+[Unit]
+Description=PowerDNS-Admin
+After=network.target
+
+[Service]
+Type=simple
+User=powerdnsadmin
+Group=powerdnsadmin
+ExecStart=/opt/web/powerdns-admin/run.py
+WorkingDirectory=/opt/web/powerdns-admin
+Environment="PATH=/opt/web/powerdns-admin"
+
+[Install]
+WantedBy=multi-user.target
+
+```
+Then `sudo systemctl start powerdns-admin` to start the Powerdns-Admin service.

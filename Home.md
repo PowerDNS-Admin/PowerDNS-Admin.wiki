@@ -2,6 +2,12 @@ Welcome to the PowerDNS-Admin wiki!
 
 ## Preparation guides
 - [Prepare MySQL or MariaDB Database for PowerDNS-Admin](Prepare-MySQL-or-MariaDB-Database-for-PowerDNS-Admin)
+- [Using PowerDNS-Admin with PostgreSQL](Using-PowerDNS-Admin-with-PostgreSQL)
 
 ## Installation guides
 - [Install PowerDNS-Admin in Ubuntu 14.04 LTS](Install-PowerDNS-Admin-in-Ubuntu-14.04-LTS)
+
+## Configuration examples
+- [Supervisord](Supervisord-example)
+- [Systemd](Systemd-example)
+
