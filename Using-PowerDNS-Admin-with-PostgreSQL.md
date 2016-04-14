@@ -11,6 +11,7 @@ $ pip install psycopg2
 $ sudo su - postgres
 $ createuser powerdnsadmin
 $ createdb powerdnsadmindb
+$ psql
 postgres=# alter user powerdnsadmin with encrypted password 'powerdnsadmin';
 postgres=# grant all privileges on database powerdnsadmindb to powerdnsadmin;
 ```
