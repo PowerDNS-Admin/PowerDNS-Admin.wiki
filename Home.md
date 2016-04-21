@@ -6,6 +6,7 @@ Welcome to the PowerDNS-Admin wiki!
 
 ## Installation guides
 - [Install PowerDNS-Admin in Ubuntu 14.04 LTS or Ubuntu 16.04 LTS](Install-PowerDNS-Admin-in-Ubuntu-14.04-LTS-or-16.04-LTS)
+- [Install PowerDNS-Admin in Fedora 23](Install-PowerDNS-Admin-in-Fedora-23)
 
 ## Configuration examples
 - [Supervisord](Supervisord-example)
