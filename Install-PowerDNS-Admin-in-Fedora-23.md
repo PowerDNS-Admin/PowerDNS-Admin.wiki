@@ -6,6 +6,7 @@ This guide was tested on the server version of Fedora 23. This guide can be foll
 - redhat-rpm-config (it is a requirement for some pip installs)
 - python-pip
 - python-devel
+- python-virtualenv
 - community-mysql-libs (or mariadb-libs if you are using MariaDB)
 - community-mysql-devel (or mariadb-devel if you are using MariaDB)
 - libgsasl-devel 
