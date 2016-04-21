@@ -1,4 +1,4 @@
-This guide was built using a Ubuntu 14.04 Server edition installation with only the "SSH Server" checked as part of the installation. This should represent a very bare bones Ubuntu install and should apply to most users.
+This guide was tested on the server versions of Ubuntu 14.04 LTS and 16.04 LTS. This guide can be followed from a bare bones Ubuntu install and should apply to most users.
 
 ### Pre-requisites:
 - git
