@@ -11,4 +11,5 @@ Welcome to the PowerDNS-Admin wiki!
 ## Configuration examples
 - [Supervisord](Supervisord-example)
 - [Systemd](Systemd-example)
+- [uWSGI](uWSGI-example)
 
