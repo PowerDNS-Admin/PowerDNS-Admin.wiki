@@ -34,6 +34,7 @@ Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](Prepare-MySQL-
   * `PDNS_API_KEY = 'you never know'` defines your PowerDNS API key
     * This need to be the same as the `experimental-api-key` setting in your PowerDNS `pdns.conf` file
 10. (flask) ivan@ubuntu:~/PowerDNS-Admin$ `./create_db.py`
+  * If you do `pip install -r requirements.txt` successfully but get message like `ERROR: Couldn't connect to database server` at this step, try to do `pip install mysql` in virtualenv. (#126)
 11. (flask) ivan@ubuntu:~/PowerDNS-Admin$ `./run.py`
 
 ### Creating the first user
