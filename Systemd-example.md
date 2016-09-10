@@ -22,4 +22,4 @@ Restart=always
 WantedBy=multi-user.target
 
 ```
-Then `sudo systemctl start powerdns-admin` to start the Powerdns-Admin service.
+Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin` to start the Powerdns-Admin service.
