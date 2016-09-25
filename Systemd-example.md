@@ -7,7 +7,7 @@ Create new systemd service file:
 ```
 [Unit]
 Description=PowerDNS-Admin
-After=network.target
+After=network-online.target
 
 [Service]
 Type=simple
