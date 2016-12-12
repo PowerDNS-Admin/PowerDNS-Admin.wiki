@@ -12,4 +12,4 @@ Welcome to the PowerDNS-Admin wiki!
 - [Supervisord](Supervisord-example)
 - [Systemd](Systemd-example)
 - [uWSGI](uWSGI-example)
-- [WSGIApache(WSGI Apache example)
+- [WSGIApache](WSGI Apache example)
