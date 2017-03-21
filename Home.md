@@ -11,5 +11,6 @@ Welcome to the PowerDNS-Admin wiki!
 ## Configuration examples
 - [Supervisord](Supervisord-example)
 - [Systemd](Systemd-example)
+- [stall PowerDNS Admin Service on Centos 7](Systemd-example by openmsk)
 - [uWSGI](uWSGI-example)
 - [WSGIApache](WSGI Apache example)
