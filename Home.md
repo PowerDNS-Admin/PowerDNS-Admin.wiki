@@ -13,4 +13,4 @@ Welcome to the PowerDNS-Admin wiki!
 - [Systemd](Systemd-example)
 - [Systemd by openmsk](Install-PowerDNS-Admin-Service-on-Centos-7)
 - [uWSGI](uWSGI-example)
-- [WSGIApache](WSGI Apache example)
+- [WSGI-Apache](WSGI-Apache-example)
