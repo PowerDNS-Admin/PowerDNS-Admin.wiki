@@ -15,7 +15,8 @@ User=powerdnsadmin
 Group=powerdnsadmin
 ExecStart=/opt/web/powerdns-admin/run.py
 WorkingDirectory=/opt/web/powerdns-admin
-Environment="PATH=/opt/web/powerdns-admin"
+#Set any additonal/custom environment variables
+#Environment="PATH=/opt/web/powerdns-admin"
 Restart=always
 
 [Install]
