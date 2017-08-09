@@ -12,6 +12,7 @@ This guide was tested on the server version of Fedora 23. This guide can be foll
 - libgsasl-devel 
 - openldap-devel
 - openssl-devel
+- libffi-devel
 
 ### Database preparation
 Follow the [Prepare MySQL or MariaDB Database for PowerDNS-Admin](Prepare-MySQL-or-MariaDB-Database-for-PowerDNS-Admin) guide to get your database ready.
