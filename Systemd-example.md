@@ -7,20 +7,18 @@ Create new systemd service file:
 ```
 [Unit]
 Description=PowerDNS-Admin
-After=network-online.target
+After=network.target
 
 [Service]
 Type=simple
 User=powerdnsadmin
 Group=powerdnsadmin
-ExecStart=/opt/web/powerdns-admin/run.py
+ExecStart=/opt/web/powerdns-admin/flask/bin/python ./run.py
 WorkingDirectory=/opt/web/powerdns-admin
-#Set any additonal/custom environment variables
-#Environment="PATH=/opt/web/powerdns-admin"
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
 
 ```
-Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin` to start the Powerdns-Admin service.
+Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin; sudo systemctl enable powerdns-admin` to start the Powerdns-Admin service and make it run on boot.
