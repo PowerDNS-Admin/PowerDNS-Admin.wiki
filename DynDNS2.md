@@ -6,5 +6,5 @@ http://user:pass@yournameserver.yoursite.tld/nic/update?hostname=record.domain.t
 - domain.tld needs to be enabled for DynDNS2
 - record has to exist already
 
-DDNS also works without authentication header (user:pass@) when already authenticated via session cookie from /login, even with LDAP.
+DynDNS also works without authentication header (user:pass@) when already authenticated via session cookie from /login, even with LDAP.
 However Domain Access Control restriction still applies.
