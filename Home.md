@@ -14,3 +14,6 @@ Welcome to the PowerDNS-Admin wiki!
 - [Systemd by openmsk](Install-PowerDNS-Admin-Service-on-Centos-7)
 - [uWSGI](uWSGI-example)
 - [WSGI-Apache](WSGI-Apache-example)
+
+## Feature usage
+- [DynDNS2](https://github.com/ngoduykhanh/PowerDNS-Admin/wiki/DynDNS2)
