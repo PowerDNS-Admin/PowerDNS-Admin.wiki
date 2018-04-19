@@ -1,7 +1,7 @@
 How to run PowerDNS-Admin via WSGI and Apache2.4 using mod_wsgi.
 
 Apache vhost configuration;
-```
+```apache
 <VirtualHost *:443>
         ServerName superawesomedns.foo.bar
         ServerAlias [fe80::1]
@@ -37,7 +37,7 @@ Apache vhost configuration;
 
 
 Content of `/srv/vhosts/superawesomedns.foo.bar/powerdnsadmin.wsgi`;
-```
+```python
 #!/usr/bin/env python3
 import sys
 sys.path.insert(0, '/srv/vhosts/superawesomedns.foo.bar')
