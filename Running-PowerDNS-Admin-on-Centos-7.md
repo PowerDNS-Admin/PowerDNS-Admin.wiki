@@ -45,8 +45,9 @@ Once you your `config.py` is ready. Create the database schema by running script
 `(flask) [khanh@localhost powerdns-admin] ./create_db.py`
 
 Now you can run PowerDNS-Admin by command
+
 `(flask) [khanh@localhost powerdns-admin] ./run.py`
 
 Open your web browser and access to `http://localhost:9191` to visit PowerDNS-Admin web interface. Register an user. The first user will be in Administrator role.
 
-_**Note:**_ For production environment, i would recommend you to run PowerDNS-Admin with gunicorn or uwsgi, take a look at WIKI page to see how to configure them.
+_**Note:**_ For production environment, i would recommend you to run PowerDNS-Admin with gunicorn or uwsgi instead of flask's built-in web server, take a look at WIKI page to see how to configure them.
