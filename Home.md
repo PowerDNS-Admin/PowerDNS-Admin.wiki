@@ -8,10 +8,10 @@ Welcome to the PowerDNS-Admin wiki!
 - [Install PowerDNS-Admin in Ubuntu 14.04 LTS or Ubuntu 16.04 LTS](Install-PowerDNS-Admin-in-Ubuntu-14.04-LTS-or-16.04-LTS)
 - [Install PowerDNS-Admin in Fedora 23](Install-PowerDNS-Admin-in-Fedora-23)
 
-## Configuration examples
+## Web Server configuration
 - [Supervisord](Supervisord-example)
 - [Systemd](Systemd-example)
-- [Systemd + Gunicorn + Nginx](Systemd---Gunicorn---Nginx)
+- [Systemd + Gunicorn + Nginx](Running-PowerDNS-Admin-with-Systemd,-Gunicorn--and--Nginx)
 - [uWSGI](uWSGI-example)
 - [WSGI-Apache](WSGI-Apache-example)
 
