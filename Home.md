@@ -11,7 +11,7 @@ Welcome to the PowerDNS-Admin wiki!
 ## Configuration examples
 - [Supervisord](Supervisord-example)
 - [Systemd](Systemd-example)
-- [Systemd by openmsk](Install-PowerDNS-Admin-Service-on-Centos-7)
+- [Systemd + Gunicorn + Nginx](Systemd---Gunicorn---Nginx)
 - [uWSGI](uWSGI-example)
 - [WSGI-Apache](WSGI-Apache-example)
 
