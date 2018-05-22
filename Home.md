@@ -5,7 +5,7 @@ Welcome to the PowerDNS-Admin wiki!
 - [Using PowerDNS-Admin with PostgreSQL](Using-PowerDNS-Admin-with-PostgreSQL)
 
 ## Installation guides
-- [Install PowerDNS-Admin in Ubuntu 14.04 LTS or Ubuntu 16.04 LTS](Install-PowerDNS-Admin-in-Ubuntu-14.04-LTS-or-16.04-LTS) (To be updated)
+- [Running PowerDNS-Admin in Ubuntu 16.04 / Ubuntu 18.04 LTS](Running-PowerDNS-Admin-on-Ubuntu-16.04---Ubuntu-18.04)
 - [Running PowerDNS-Admin in Centos 7](Running-PowerDNS-Admin-on-Centos-7)
 
 ## Web Server configuration
