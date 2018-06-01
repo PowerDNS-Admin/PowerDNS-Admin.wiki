@@ -1,8 +1,11 @@
 Following is an example showing how to run PowerDNS-Admin with systemd
 
-Create new user and group for powerdnsadmin
+Create new user for powerdnsadmin:
 
 `$ groupadd powerdnsadmin`
+
+Create group for powerdnsadmin:
+
 `$ useradd --system --user-group powerdnsadmin`
 
 Create new systemd service file:
