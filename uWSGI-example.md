@@ -22,6 +22,7 @@ This guide will show you how to run PowerDNS-Admin via uWSGI and nginx. This gui
  
  vacuum = true
  harakiri = 20
+ buffer-size = 32768
  post-buffering = 8192
  socket = /run/uwsgi/app/%n/%n.socket
  chown-socket = www-data
