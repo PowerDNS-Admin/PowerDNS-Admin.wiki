@@ -16,6 +16,13 @@ $ sudo pip install -U virtualenv
 
 _**Note:**_ I am using MySQL Comunity server as the database backend. So `mysql-community-devel` is required. For MariaDB, and PostgreSQL the required package will be difference.
 
+**Install yarn to build asset files**
+
+```
+$ sudo curl -sL https://dl.yarnpkg.com/rpm/yarn.repo -o /etc/yum.repos.d/yarn.repo
+$ sudo yum install yarn
+```
+
 ## Checkout source code and create virtualenv
 
 ```
@@ -42,7 +49,19 @@ There are required config:
 
 Once you your `config.py` is ready. Create the database schema by running script
 
-`(flask) [khanh@localhost powerdns-admin] ./create_db.py`
+`(flask) [khanh@localhost powerdns-admin] export FLASK_APP=app/__init__.py`
+
+`(flask) [khanh@localhost powerdns-admin] flask db init`
+
+`(flask) [khanh@localhost powerdns-admin] flask db migrate -m "Init DB"`
+
+`(flask) [khanh@localhost powerdns-admin] flask db upgrade`
+
+Also, we should generate asset files:
+
+`(flask) [khanh@localhost powerdns-admin] yarn install --pure-lockfile`
+
+`(flask) [khanh@localhost powerdns-admin] flask assets build`
 
 Now you can run PowerDNS-Admin by command
 
