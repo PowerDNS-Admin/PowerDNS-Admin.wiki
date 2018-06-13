@@ -10,6 +10,14 @@
 
 _**Note:**_ I am using MySQL Comunity server as the database backend. So `libmysqlclient-dev` is required. For MariaDB, and PostgreSQL the required package will be difference.
 
+**Install yarn to build asset files**
+```
+$ sudo curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
+$ sudo echo "deb https://dl.yarnpkg.com/debian/ stable main" > /etc/apt/sources.list.d/yarn.list
+$ apt-get update -y
+$ apt-get install -y yarn
+```
+
 ## Checkout source code and create virtualenv
 
 ```
@@ -34,9 +42,21 @@ There are required config:
 * DB connection information
 * PNDS API service endpoint and API key
 
-Once you your `config.py` is ready. Create the database schema by running script
+Once you your `config.py` is ready. Create the database schema by running commands:
 
-`(flask) [khanh@localhost powerdns-admin] ./create_db.py`
+`(flask) [khanh@localhost powerdns-admin] export FLASK_APP=app/__init__.py`
+
+`(flask) [khanh@localhost powerdns-admin] flask db init`
+
+`(flask) [khanh@localhost powerdns-admin] flask db migrate -m "Init DB"`
+
+`(flask) [khanh@localhost powerdns-admin] flask db upgrade`
+
+Also, we should generate asset files:
+
+`(flask) [khanh@localhost powerdns-admin] yarn install --pure-lockfile`
+
+`(flask) [khanh@localhost powerdns-admin] flask assets build`
 
 Now you can run PowerDNS-Admin by command
 
