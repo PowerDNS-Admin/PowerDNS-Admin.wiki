@@ -52,6 +52,10 @@ Once you your `config.py` is ready. Create the database schema by running comman
 
 `(flask) [khanh@localhost powerdns-admin] flask db upgrade`
 
+Initialize default settings
+
+`(flask) [khanh@localhost powerdns-admin] ./init_data.py`
+
 Also, we should generate asset files:
 
 `(flask) [khanh@localhost powerdns-admin] yarn install --pure-lockfile`
