@@ -30,3 +30,5 @@ WantedBy=multi-user.target
 
 ```
 Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin; sudo systemctl enable powerdns-admin` to start the Powerdns-Admin service and make it run on boot.
+
+Note: Make sure user `powerdnsadmin` has write permission on the `/opt/web/powerdns-admin` web directory. 
