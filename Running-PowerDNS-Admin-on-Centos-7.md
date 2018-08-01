@@ -14,7 +14,7 @@ $ sudo pip install -U virtualenv
 
 ` $ sudo yum install gcc mysql-community-devel openldap-devel xmlsec1-devel libtool-ltdl-devel -y`
 
-_**Note:**_ I am using MySQL Comunity server as the database backend. So `mysql-community-devel` is required. For MariaDB, and PostgreSQL the required package will be difference.
+_**Note:**_ I am using MySQL Comunity server as the database backend. So `mysql-community-devel` is required. For MariaDB, and PostgreSQL the required package will be different.
 
 **Install yarn to build asset files**
 
