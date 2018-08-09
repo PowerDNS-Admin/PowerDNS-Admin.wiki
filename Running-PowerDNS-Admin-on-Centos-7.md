@@ -12,7 +12,7 @@ $ sudo pip install -U virtualenv
 
 **Install required packages for building python libraries from requirements.txt file**
 
-` $ sudo yum install gcc mysql-community-devel openldap-devel xmlsec1-devel libtool-ltdl-devel -y`
+` $ sudo yum install gcc mysql-community-devel openldap-devel xmlsec1-devel libxmlsec1-openssl libtool-ltdl-devel -y`
 
 _**Note:**_ I am using MySQL Comunity server as the database backend. So `mysql-community-devel` is required. For MariaDB, and PostgreSQL the required package will be different.
 
