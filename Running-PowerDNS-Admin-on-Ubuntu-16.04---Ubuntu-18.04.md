@@ -48,8 +48,6 @@ Once you your `config.py` is ready. Create the database schema by running comman
 
 `(flask) [khanh@localhost powerdns-admin] flask db upgrade`
 
-`(flask) [khanh@localhost powerdns-admin] flask db migrate -m "Init DB"`
-
 
 Also, we should generate asset files:
 
