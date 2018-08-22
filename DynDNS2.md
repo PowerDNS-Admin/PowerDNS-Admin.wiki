@@ -2,6 +2,7 @@ Usage:
 http://user:pass@yournameserver.yoursite.tld/nic/update?hostname=record.domain.tld&myip=127.0.0.1
 
 - user needs to be a LOCAL user, not LDAP etc
+- user must have already logged-in
 - user needs to be added to Domain Access Control list of domain.tld - admin status (manage all) does not suffice
 - domain.tld needs to be enabled for DynDNS2
 - record has to exist already
