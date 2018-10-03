@@ -1,6 +1,6 @@
 ```
 NOTE: If you are logged in as User and not root, add "sudo", or get root by sudo su.
-      Normally under centos you are anywaymostly root.
+      Normally under centos you are anyway mostly root.
 ```
 <br>
 
