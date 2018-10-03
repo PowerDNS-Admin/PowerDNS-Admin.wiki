@@ -1,31 +1,50 @@
-## Install required packages
-**Install epel repository**
-
-`$ sudo yum install epel-release`
-
-**Install Python 3.4 and tools**
+**Remove old Python 3.4**<br>
+**(If you had it installed because of older instructions)**<br>
 ```
-$ sudo yum install python34 python34-devel python-pip -y
-$ sudo pip install -U pip
-$ sudo pip install -U virtualenv
+$ yum remove python34*
+$ yum autoremove
+```
+<br>
+
+## Install required packages
+**Install needed repositorys:**<br>
+```
+$ yum install epel-release
+$ yum install https://centos7.iuscommunity.org/ius-release.rpm
+```
+
+**Install Python 3.6 and tools**
+```
+$ yum install python36u python36u-devel python36u-pip
+$ pip3.6 install -U pip
+$ pip install -U virtualenv python-dotenv
+$ rm -f /usr/bin/python3 && ln -s /usr/bin/python3.6 /usr/bin/python3
 ```
 
 **Install required packages for building python libraries from requirements.txt file**
+```
+--> If you use MariaDB ( from MariaDB "upstream" repositorys (10.x) )
+$ yum install gcc MariaDB-devel MariaDB-shared openldap-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel
 
-` $ sudo yum install gcc mysql-community-devel openldap-devel xmlsec1-devel libxmlsec1-openssl libtool-ltdl-devel -y`
+--> Otherwise ( If you use default Centos mariadb (5.5) )
+$ yum install gcc mariadb-devel openldap-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel
 
-_**Note:**_ I am using MySQL Comunity server as the database backend. So `mysql-community-devel` is required. For MariaDB, and PostgreSQL the required package will be different.
+--> NOTE: I am using MySQL Comunity server as the database backend.
+          So `mysql-community-devel` is required. For MariaDB,
+          and PostgreSQL the required package will be different.
+```
 
 **Install yarn to build asset files**
-
 ```
-$ sudo curl -sL https://dl.yarnpkg.com/rpm/yarn.repo -o /etc/yum.repos.d/yarn.repo
-$ sudo yum install yarn
+$ curl -sL https://dl.yarnpkg.com/rpm/yarn.repo -o /etc/yum.repos.d/yarn.repo
+$ yum install yarn
 ```
+<br>
 
 ## Checkout source code and create virtualenv
-
 ```
+--> NOTE: Please adjust `/opt/web/powerdns-admin` to your local web application directory
+
 $ git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git /opt/web/powerdns-admin
 $ cd /opt/web/powerdns-admin
 $ virtualenv -p python3 flask
@@ -36,33 +55,33 @@ Activate your python3 environment and install libraries:
 $ . ./flask/bin/activate
 (flask) [khanh@localhost powerdns-admin] pip install -r requirements.txt
 ```
-
-_**Note:**_ Please adjust `/opt/web/powerdns-admin` to your local web application directory
+<br>
 
 ## Running PowerDNS-Admin
 
-Before running PowerDNS-Admin, make sure you have `config.py` available. You can clone it from `config_template.py` and adjust the database connection string.
+**Before running PowerDNS-Admin, make sure you have `config.py` available.**<br>
+You can clone it from `config_template.py` and adjust the database connection string.
 
 There are required config:
 * DB connection information
 * PNDS API service endpoint and API key
 
-Once you your `config.py` is ready. Create the database schema by running script
+**Once you your `config.py` is ready. Create the database schema by running:**
+```
+(flask) [khanh@localhost powerdns-admin] export FLASK_APP=app/__init__.py
+(flask) [khanh@localhost powerdns-admin] flask db upgrade
+```
 
-`(flask) [khanh@localhost powerdns-admin] export FLASK_APP=app/__init__.py`
+**Also, we should generate asset files:**
+```
+(flask) [khanh@localhost powerdns-admin] yarn install --pure-lockfile
+(flask) [khanh@localhost powerdns-admin] flask assets build
+```
 
-`(flask) [khanh@localhost powerdns-admin] flask db upgrade`
-
-
-Also, we should generate asset files:
-
-`(flask) [khanh@localhost powerdns-admin] yarn install --pure-lockfile`
-
-`(flask) [khanh@localhost powerdns-admin] flask assets build`
-
-Now you can run PowerDNS-Admin by command
-
-`(flask) [khanh@localhost powerdns-admin] ./run.py`
+**Now you can run PowerDNS-Admin by command:**
+```
+(flask) [khanh@localhost powerdns-admin] ./run.py
+```
 
 Open your web browser and access to `http://localhost:9191` to visit PowerDNS-Admin web interface. Register an user. The first user will be in Administrator role.
 
