@@ -1,3 +1,9 @@
+```
+NOTE: If you are logged in as User and not root, add "sudo", or get root by sudo su.
+      Normally under centos you are anywaymostly root.
+```
+<br>
+
 **Remove old Python 3.4**<br>
 **(If you had it installed because of older instructions)**<br>
 ```
