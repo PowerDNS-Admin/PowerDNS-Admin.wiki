@@ -12,10 +12,10 @@ _**Note:**_ I am using MySQL Comunity server as the database backend. So `libmys
 
 **Install yarn to build asset files**
 ```
-$ sudo curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
-$ sudo echo "deb https://dl.yarnpkg.com/debian/ stable main" > /etc/apt/sources.list.d/yarn.list
-$ apt-get update -y
-$ apt-get install -y yarn
+$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+$ sudo apt-get update -y
+$ sudo apt-get install -y yarn
 ```
 
 ## Checkout source code and create virtualenv
