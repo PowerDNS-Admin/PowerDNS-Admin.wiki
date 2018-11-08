@@ -28,7 +28,7 @@ $ virtualenv -p python3 flask
 
 Activate your python3 environment and install libraries:
 ```
-$ . ./flask/bin/activate
+$ source ./flask/bin/activate
 (flask) [khanh@localhost powerdns-admin] pip install -r requirements.txt
 ```
 
