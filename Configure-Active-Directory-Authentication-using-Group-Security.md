@@ -16,9 +16,9 @@ Active Directory Setup - Tested with Windows Server 2012
 * Basic filter - (objectCategory=person)
 * Username field - sAMAccountName
 * GROUP SECURITY - Status - On
-1. Admin group - CN=Your_AD_Admin_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
-2. Operator group - CN=Your_AD_Operator_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
-3. User group - CN=Your_AD_User_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
+** Admin group - CN=Your_AD_Admin_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
+** Operator group - CN=Your_AD_Operator_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
+** User group - CN=Your_AD_User_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
 
 6) Click Save
 
