@@ -24,4 +24,10 @@ User group - CN=Your_AD_User_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
 
 7) Logout and re-login as an LDAP user from each of the above groups.
 
-If you're having problems gettingn the correct information for your groups, the following tool can be useful -
+If you're having problems getting the correct information for your groups, the following tool can be useful -
+
+https://docs.microsoft.com/en-us/sysinternals/downloads/adexplorer
+
+In our testing, groups with spaces in the name did not work, we had to create groups with underscores to get everything operational. 
+
+YMMV
