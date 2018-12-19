@@ -1,12 +1,12 @@
 If you would like to use PostgreSQL instead of MySQL or MariaDB, you have to install difference dependencies. Check the following instructions.
 
-###Install dependencies
+### Install dependencies
 ```
 $ sudo yum install postgresql-libs
 $ pip install psycopg2
 ```
 
-###Create database
+### Create database
 ```
 $ sudo su - postgres
 $ createuser powerdnsadmin
