@@ -1,5 +1,5 @@
 ```
-NOTE: If you are logged in as User and not root, add "sudo", or get root by sudo su.
+NOTE: If you are logged in as User and not root, add "sudo", or get root by sudo -i.
       Normally under centos you are anyway mostly root.
 ```
 <br>
