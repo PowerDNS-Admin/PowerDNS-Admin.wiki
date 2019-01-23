@@ -7,7 +7,7 @@ $ sudo vim /etc/supervisor.d/powerdnsadmin.conf
 
 ```
 [program:powerdnsadmin]
-command=/opt/web/powerdns-admin/run.py
+command=/opt/web/powerdns-admin/flask/bin/python ./run.py
 stdout_logfile=/var/log/supervisor/program_powerdnsadmin.log
 stderr_logfile=/var/log/supervisor/program_powerdnsadmin.error
 autostart=true
