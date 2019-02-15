@@ -3,6 +3,8 @@ This guide will show you how to run PowerDNS-Admin via uWSGI and nginx. This gui
 - uwsgi 2.0.7-debian
 - python 2.7.9
 
+`sudo apt-get install uwsgi uwsgi-plugin-python nginx`
+
 ### Step-by-step instructions
 1. Create a uWSGI .ini in `/etc/uwsgi/apps-enabled` with the following contents, making sure to replace the chdir, pythonpath and virtualenv directories with where you've installed PowerDNS-Admin:
  ```ini
