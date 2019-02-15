@@ -1,3 +1,10 @@
+**WARNING**:
+```
+Feb 15 12:31:26 host python[19088]:    WARNING: Do not use the development server in a production environment.
+Feb 15 12:31:26 host python[19088]:    Use a production WSGI server instead.
+Feb 15 12:31:26 host python[19088]:  * Debug mode: on
+```
+
 Following is an example showing how to run PowerDNS-Admin with systemd
 
 Create new user for powerdnsadmin:
