@@ -2,8 +2,19 @@ How to run PowerDNS-Admin via WSGI and Apache2.4 using mod_wsgi.
 
 **Note**: You must install mod_wsgi by using pip3 instead of system default mod_wsgi!!!
 
+### Ubuntu/Debian
 ```shell
 # apt install apache2-dev
+# virtualenv -p python3 flask
+# source ./flask/bin/activate
+(flask) # pip3 install mod-wsgi
+(flask) # mod_wsgi-express install-module > /etc/apache2/mods-available/wsgi.load
+(flask) # a2enmod wsgi
+(flask) # systemctl restart apache2
+```
+### CentOS
+```shell
+# yum install httpd-devel
 # virtualenv -p python3 flask
 # source ./flask/bin/activate
 (flask) # pip3 install mod-wsgi
