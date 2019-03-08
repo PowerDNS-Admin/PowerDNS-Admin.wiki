@@ -18,7 +18,7 @@ How to run PowerDNS-Admin via WSGI and Apache2.4 using mod_wsgi.
 # virtualenv -p python3 flask
 # source ./flask/bin/activate
 (flask) # pip3 install mod-wsgi
-(flask) # mod_wsgi-express install-module > /etc/apache2/mods-available/wsgi.load
+(flask) # mod_wsgi-express install-module > /etc/httpd/conf.modules.d/02-wsgi.conf
 (flask) # a2enmod wsgi
 (flask) # systemctl restart apache2
 ```
