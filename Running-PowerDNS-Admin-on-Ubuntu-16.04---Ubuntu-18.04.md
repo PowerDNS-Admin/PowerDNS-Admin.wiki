@@ -10,7 +10,7 @@
 
 _**Note:**_ I am using MySQL Comunity server as the database backend. So `libmysqlclient-dev` is required. For MariaDB, and PostgreSQL the required package will be difference.
 
-** Install NodeJs **
+**Install NodeJs**
 
 ```
 $ curl -sL https://deb.nodesource.com/setup_10.x | bash -
