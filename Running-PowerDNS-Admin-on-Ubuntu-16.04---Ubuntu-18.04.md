@@ -10,12 +10,11 @@
 
 _**Note:**_ I am using MySQL Comunity server as the database backend. So `libmysqlclient-dev` is required. For MariaDB, and PostgreSQL the required package will be difference.
 
-** Install Node JS 4.0 for dependecies **
-Yarn requires NodeJS 4.0. Note that NodeJS 4.0 is end of life, so you may want to test with a more recent version for production setups
+** Install NodeJs **
 
 ```
-$ wget -qO- https://deb.nodesource.com/setup_4.x | sudo bash -
-$ sudo apt-get install nodejs
+$ curl -sL https://deb.nodesource.com/setup_10.x | bash -
+$ apt-get install -y nodejs
 ```
 **Install yarn to build asset files**
 ```
