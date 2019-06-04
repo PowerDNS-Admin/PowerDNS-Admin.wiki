@@ -19,7 +19,7 @@ _`--system` creates a user without login-shell and password, suitable for runnin
 
 Create new systemd service file:
 
-> sudo vim /etc/systemd/system/powerdns-admin.service`
+> sudo vim /etc/systemd/system/powerdns-admin.service
 
 General example:
 ```
