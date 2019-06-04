@@ -13,7 +13,7 @@ Create a new group for PowerDNS-Admin:
 
 Create a user for PowerDNS-Admin:
 
-> sudo useradd --system -g powerdnsadmin
+> sudo useradd --system -g powerdnsadmin powerdnsadmin
 
 _`--system` creates a user without login-shell and password, suitable for running system services._
 
