@@ -1,24 +1,27 @@
-**WARNING**:
-```
-Feb 15 12:31:26 host python[19088]:    WARNING: Do not use the development server in a production environment.
-Feb 15 12:31:26 host python[19088]:    Use a production WSGI server instead.
-Feb 15 12:31:26 host python[19088]:  * Debug mode: on
-```
+***
+**WARNING**  
+This just uses the development server for testing purposes. For production environments you should probably go with a more robust solution, like a WSGI server. 
+***
 
-Following is an example showing how to run PowerDNS-Admin with systemd
+### Following example shows a systemd unit file that can run PowerDNS-Admin
 
-Create new user for powerdnsadmin:
+You shouldn't run PowerDNS-Admin as _root_, so let's start of with the user/group creation that will later run PowerDNS-Admin:
 
-`$ groupadd powerdnsadmin`
+Create a new group for PowerDNS-Admin:
 
-Create group for powerdnsadmin:
+> sudo groupadd powerdnsadmin
 
-`$ useradd --system --user-group powerdnsadmin`
+Create a user for PowerDNS-Admin:
+
+> sudo useradd --system -g powerdnsadmin
+
+_`--system` creates a user without login-shell and password, suitable for running system services._
 
 Create new systemd service file:
 
-`$ sudo vim /etc/systemd/system/powerdns-admin.service`
+> sudo vim /etc/systemd/system/powerdns-admin.service`
 
+General example:
 ```
 [Unit]
 Description=PowerDNS-Admin
@@ -34,8 +37,36 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-
 ```
-Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin; sudo systemctl enable powerdns-admin` to start the Powerdns-Admin service and make it run on boot.
 
-Note: Make sure user `powerdnsadmin` has write permission on the `/opt/web/powerdns-admin` web directory. 
+Debian example:
+```
+[Unit]
+Description=PowerDNS-Admin
+After=network.target
+
+[Service]
+Type=simple
+User=powerdnsadmin
+Group=powerdnsadmin
+Environment=PATH=/opt/web/powerdns-admin/flask/bin
+ExecStart=/opt/web/powerdns-admin/flask/bin/python /opt/web/powerdns-admin/run.py
+WorkingDirectory=/opt/web/powerdns-admin
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+Before starting the service, we need to make sure that the new user can work on the files in the PowerDNS-Admin folder:
+> chown -R powerdnsadmin:powerdnsadmin /opt/web/powerdns-admin
+
+After saving the file, we need to reload the systemd daemon:
+> sudo systemctl daemon-reload
+
+We can now try to start the service:
+> sudo systemctl start powerdns-admin
+
+If you would like to start PowerDNS-Admin automagically at startup enable the service:
+> systemctl enable powerdns-admin
+
+Should the service not be up by now, consult your syslog. Generally this will be a file permission issue, or python not finding it's modules. See the Debian unit example to see how you can use systemd in a python `virtualenv`
