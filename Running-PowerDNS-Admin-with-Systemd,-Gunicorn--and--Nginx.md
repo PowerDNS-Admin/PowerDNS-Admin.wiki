@@ -7,18 +7,43 @@ Following is an example showing how to run PowerDNS-Admin with systemd, gunicorn
 ```
 [Unit]
 Description=PowerDNS-Admin
+Requires=powerdns-admin.socket
 After=network.target
 
 [Service]
-User=root
-Group=root
+PIDFile=/run/powerdns-admin/pid
+User=pdns
+Group=pdns
 WorkingDirectory=/opt/web/powerdns-admin
-ExecStart=/opt/web/powerdns-admin/flask/bin/gunicorn --workers 2 --bind unix:/opt/web/powerdns-admin/powerdns-admin.sock app:app
+ExecStart=/opt/web/powerdns-admin/flask/bin/gunicorn --pid /run/powerdns-admin/pid --bind unix:/run/powerdns-admin/socket app:app
+ExecReload=/bin/kill -s HUP $MAINPID
+ExecStop=/bin/kill -s TERM $MAINPID
+PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target
 ```
-Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin; sudo systemctl enable powerdns-admin` to start the Powerdns-Admin service and make it run on boot.
+
+`$ sudo vim /etc/systemd/system/powerdns-admin.socket`
+
+```
+[Unit]
+Description=PowerDNS-Admin socket
+
+[Socket]
+ListenStream=/run/powerdns-admin/socket
+
+[Install]
+WantedBy=sockets.target
+```
+
+`$ sudo vim /etc/tmpfiles.d/powerdns-admin.conf
+
+```
+d /run/powerdns-admin 0755 pdns pdns -
+```
+
+Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin.socket; sudo systemctl enable powerdns-admin.socket` to start the Powerdns-Admin service and make it run on boot.
 
 ## Sample nginx configuration
 ```
@@ -58,7 +83,7 @@ server {
   }
 
   location / {
-    proxy_pass            http://unix:/opt/web/powerdns-admin/powerdns-admin.sock;
+    proxy_pass            http://unix:/run/powerdns-admin/socket;
     proxy_read_timeout    120;
     proxy_connect_timeout 120;
     proxy_redirect        off;
