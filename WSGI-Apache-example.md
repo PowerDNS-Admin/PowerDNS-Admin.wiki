@@ -21,6 +21,20 @@ How to run PowerDNS-Admin via WSGI and Apache2.4 using mod_wsgi.
 (flask) # mod_wsgi-express install-module > /etc/httpd/conf.modules.d/02-wsgi.conf
 (flask) # systemctl restart httpd
 ```
+### Fedora
+```bash
+# Install Apache's Development interfaces and package requirements
+dnf install httpd-devel gcc gc make
+virtualenv -p python3 flask
+source ./flask/bin/activate
+# Install WSGI for HTTPD
+pip install mod_wsgi-httpd
+# Install WSGI
+pip install mod-wsgi
+# Enable the module in Apache:
+mod_wsgi-express install-module > /etc/httpd/conf.modules.d/02-wsgi.conf
+systemctl restart httpd
+```
 
 Apache vhost configuration;
 ```apache
@@ -56,7 +70,14 @@ Apache vhost configuration;
         </Directory>
 </VirtualHost>
 ```
-
+**In Fedora, you might want to change the following line:**
+```apache
+WSGIDaemonProcess pdnsadmin socket-user=apache user=pdnsadmin group=pdnsadmin threads=5
+```
+**And you should add the following line to `/etc/httpd/conf/httpd.conf`:**
+```apache
+WSGISocketPrefix /var/run/wsgi
+```
 
 Content of `/srv/vhosts/superawesomedns.foo.bar/powerdnsadmin.wsgi`;
 ```python
