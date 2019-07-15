@@ -7,6 +7,7 @@ Welcome to the PowerDNS-Admin wiki!
 ## Installation guides
 - [Running PowerDNS-Admin in Ubuntu 16.04 / Ubuntu 18.04 LTS](Running-PowerDNS-Admin-on-Ubuntu-16.04---Ubuntu-18.04)
 - [Running PowerDNS-Admin in Centos 7](Running-PowerDNS-Admin-on-Centos-7)
+- [Running PowerDNS-Admin in Fedora 30](Running-PowerDNS-Admin-on-Fedora-30)
 
 ## Web Server configuration
 - [Supervisord](Supervisord-example)
