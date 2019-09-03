@@ -37,7 +37,7 @@ ListenStream=/run/powerdns-admin/socket
 WantedBy=sockets.target
 ```
 
-`$ sudo vim /etc/tmpfiles.d/powerdns-admin.conf
+`$ sudo vim /etc/tmpfiles.d/powerdns-admin.conf`
 
 ```
 d /run/powerdns-admin 0755 pdns pdns -
