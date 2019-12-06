@@ -49,16 +49,19 @@ _**Note:**_ Please adjust `/opt/web/powerdns-admin` to your local web applicatio
 
 ## Running PowerDNS-Admin
 
-Before running PowerDNS-Admin, make sure you have `config.py` available. You can clone it from `config_template.py` and adjust the database connection string.
+NOTE: The default config file is located at `./powerdnsadmin/default_config.py`. If you to load another one, please set the `FLASK_CONF` environment variable. E.g.
+```bash
+export FLASK_CONF=../configs/development.py
+```
 
-Once you your `config.py` is ready. Create the database schema by running commands:
+Do the DB migration
 
 ```bash
 export FLASK_APP=powerdnsadmin/__init__.py
 flask db upgrade
 ```
 
-Also, we should generate asset files:
+Then generate asset files
 
 ```bash
 yarn install --pure-lockfile
