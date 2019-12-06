@@ -54,7 +54,7 @@ Before running PowerDNS-Admin, make sure you have `config.py` available. You can
 Once you your `config.py` is ready. Create the database schema by running commands:
 
 ```bash
-export FLASK_APP=app/__init__.py
+export FLASK_APP=powerdnsadmin/__init__.py
 flask db upgrade
 ```
 
