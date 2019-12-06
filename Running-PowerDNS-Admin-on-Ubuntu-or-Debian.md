@@ -49,7 +49,7 @@ _**Note:**_ Please adjust `/opt/web/powerdns-admin` to your local web applicatio
 
 ## Running PowerDNS-Admin
 
-NOTE: The default config file is located at `./powerdnsadmin/default_config.py`. If you to load another one, please set the `FLASK_CONF` environment variable. E.g.
+NOTE: The default config file is located at `./powerdnsadmin/default_config.py`. If you want to load another one, please set the `FLASK_CONF` environment variable. E.g.
 ```bash
 export FLASK_CONF=../configs/development.py
 ```
