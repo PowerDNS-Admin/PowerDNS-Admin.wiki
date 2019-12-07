@@ -66,17 +66,14 @@ $ . ./flask/bin/activate
 <br>
 
 ## Running PowerDNS-Admin
-
-**Before running PowerDNS-Admin, make sure you have `config.py` available.**<br>
-You can clone it from `config_template.py` and adjust the database connection string.
-
-There are required config:
-* DB connection information
-* PNDS API service endpoint and API key
-
-**Once you your `config.py` is ready. Create the database schema by running:**
+NOTE: The default config file is located at `./powerdnsadmin/default_config.py`. If you want to load another one, please set the `FLASK_CONF` environment variable. E.g.
+```bash
+export FLASK_CONF=../configs/development.py
 ```
-(flask) [khanh@localhost powerdns-admin] export FLASK_APP=app/__init__.py
+
+**Then create the database schema by running:**
+```
+(flask) [khanh@localhost powerdns-admin] export FLASK_APP=powerdnsadmin/__init__.py
 (flask) [khanh@localhost powerdns-admin] flask db upgrade
 ```
 
