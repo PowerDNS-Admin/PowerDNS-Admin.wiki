@@ -71,7 +71,7 @@ server {
 
   location ~ ^/static/  {
     include  /etc/nginx/mime.types;
-    root /opt/web/powerdns-admin/app;
+    root /opt/web/powerdns-admin/powerdnsadmin;
 
     location ~*  \.(jpg|jpeg|png|gif)$ {
       expires 365d;
@@ -135,7 +135,7 @@ server {
 
         location ~ ^/static/  {
                 include         mime.types;
-                root            /opt/web/powerdns-admin/app;
+                root            /opt/web/powerdns-admin/powerdnsadmin;
                 location        ~* \.(jpg|jpeg|png|gif)$ { expires 365d; }
                 location        ~* ^.+.(css|js)$ { expires 7d; }
         }
