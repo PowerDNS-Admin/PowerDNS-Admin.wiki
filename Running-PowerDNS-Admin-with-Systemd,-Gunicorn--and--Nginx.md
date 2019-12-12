@@ -148,7 +148,7 @@ server {
         }
 
         location / {
-                proxy_pass              http://unix:/opt/web/powerdns-admin/powerdns-admin.sock:/;
+                proxy_pass              http://unix:/run/powerdns-admin/socket;
                 proxy_read_timeout      120;
                 proxy_connect_timeout   120;
                 proxy_redirect          http:// $scheme://;
