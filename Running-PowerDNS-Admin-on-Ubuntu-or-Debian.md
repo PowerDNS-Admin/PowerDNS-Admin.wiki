@@ -31,6 +31,7 @@ sudo apt install -y yarn
 ```
 
 ## Checkout source code and create virtualenv
+_**Note:**_ Please adjust `/opt/web/powerdns-admin` to your local web application directory
 
 ```bash
 git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git /opt/web/powerdns-admin
@@ -45,7 +46,7 @@ source ./flask/bin/activate
 pip install -r requirements.txt
 ```
 
-_**Note:**_ Please adjust `/opt/web/powerdns-admin` to your local web application directory
+
 
 ## Running PowerDNS-Admin
 
