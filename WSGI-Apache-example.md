@@ -87,5 +87,14 @@ sys.path.insert(0, '/srv/vhosts/superawesomedns.foo.bar')
 
 from app import app as application
 ```
+Starting from 0.2 version, the `powerdnsadmin.wsgi` file is slighty different : 
+```python
+#!/usr/bin/env python3
+import sys
+sys.path.insert(0, '/srv/vhosts/superawesomedns.foo.bar')
+
+from powerdnsadmin import create_app
+application = create_app()
+```
 
 (this implies that the pdnsadmin user/group exists, and that you have mod_wsgi loaded)
