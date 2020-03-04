@@ -13,7 +13,7 @@ Welcome to the PowerDNS-Admin wiki!
 - [Supervisord](Supervisord-example)
 - [Systemd](Systemd-example)
 - [Systemd + Gunicorn + Nginx](Running-PowerDNS-Admin-with-Systemd,-Gunicorn--and--Nginx)
-- [Systemd + Gunicorn + Apache] (Runnin-PowerDNS-Admin-with-Systemd,-Gunicorn--and--Apache)
+- [Systemd + Gunicorn + Apache](Running-PowerDNS-Admin-with-Systemd,-Gunicorn--and--Apache)
 - [uWSGI](uWSGI-example)
 - [WSGI-Apache](WSGI-Apache-example)
 
