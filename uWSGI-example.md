@@ -18,9 +18,8 @@ This guide will show you how to run PowerDNS-Admin via uWSGI and nginx. This gui
  pythonpath = /opt/pdns-admin/PowerDNS-Admin/
  virtualenv = /opt/pdns-admin/PowerDNS-Admin/flask 
  
- mount = /pdns=run.py
+ mount = /pdns=powerdnsadmin:create_app()
  manage-script-name = true
- callable = app 
  
  vacuum = true
  harakiri = 20
