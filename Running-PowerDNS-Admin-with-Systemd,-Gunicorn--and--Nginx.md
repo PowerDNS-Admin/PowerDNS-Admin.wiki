@@ -45,6 +45,8 @@ d /run/powerdns-admin 0755 pdns pdns -
 
 Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin.socket; sudo systemctl enable powerdns-admin.socket` to start the Powerdns-Admin service and make it run on boot.
 
+Please note, for this to work as expected, you have to have your database configuration in `powerdnsadmin/default_config.py` file and FLASK env variables are no longer valid.
+
 ## Sample nginx configuration
 ```
 server {
