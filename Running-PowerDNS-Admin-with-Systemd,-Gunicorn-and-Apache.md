@@ -46,7 +46,7 @@ WantedBy=sockets.target
 `$ sudo vim /etc/tmpfiles.d/powerdns-admin.conf`
 
 ```
-d /run/powerdns-admin 0755 pdns pdns -
+d /run/powerdns-admin 0755 pdnsa pdnsa -
 ```
 
 Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin.socket; sudo systemctl enable powerdns-admin.socket` to start the Powerdns-Admin service and make it run on boot.
