@@ -14,6 +14,7 @@ Active Directory Setup - Tested with Windows Server 2012
 * LDAP Base DN - dc=youdomain,dc=com
 * Active Directory domain - yourdomain.com
 * Basic filter - (objectCategory=person)
+  * the brackets here are **very important**
 * Username field - sAMAccountName
 * GROUP SECURITY - Status - On
 * Admin group - CN=Your_AD_Admin_Group,OU=Your_AD_OU,DC=yourdomain,DC=com
