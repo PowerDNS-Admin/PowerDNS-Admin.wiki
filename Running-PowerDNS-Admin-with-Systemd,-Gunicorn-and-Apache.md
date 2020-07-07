@@ -94,3 +94,4 @@ This includes SSL redirect.
 * The above assumes your installation is under /opt/powerdns-admin
 * The hostname is assumed as dnsadmin.company.com
 * gunicorn is installed in /usr/bin via a package (as in the case with CentOS/Redhat 7) and you have Python 3.6 installed.  If you prefer to use flask then see the systemd configuration for nginx.
+* On Ubuntu / Debian systems, you may need to enable the "proxy_http" module with `a2enmod proxy_http`
