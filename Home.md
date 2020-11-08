@@ -8,6 +8,7 @@ Welcome to the PowerDNS-Admin wiki!
 - [Running PowerDNS Admin on Ubuntu or Debian](Running-PowerDNS-Admin-on-Ubuntu-or-Debian)
 - [Running PowerDNS-Admin in Centos 7](Running-PowerDNS-Admin-on-Centos-7)
 - [Running PowerDNS-Admin in Fedora 30](Running-PowerDNS-Admin-on-Fedora-30)
+- [Running PowerDNS-Admin on FreeBSD 12.1-RELEASE](Running-on-FreeBSD)
 
 ## Web Server configuration
 - [Supervisord](Supervisord-example)
