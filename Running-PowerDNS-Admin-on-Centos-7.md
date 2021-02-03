@@ -1,65 +1,70 @@
 ```
 NOTE: If you are logged in as User and not root, add "sudo", or get root by sudo -i.
-      Normally under centos you are anyway mostly root.
 ```
 <br>
 
 **Remove old Python 3.4**<br>
-**(If you had it installed because of older instructions)**<br>
+If you had it installed because of older instructions<br>
 ```
-$ yum remove python34*
-$ yum autoremove
+yum remove python34*
+yum autoremove
 ```
 <br>
 
 ## Install required packages
-**Install needed repositorys:**<br>
+**Install needed repositories:**
+<br>
 ```
-$ yum install epel-release
-$ yum install https://centos7.iuscommunity.org/ius-release.rpm
+yum install epel-release
+yum install https://repo.ius.io/ius-release-el7.rpm https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 ```
 
 **Install Python 3.6 and tools**
 ```
-$ yum install python36u python36u-devel python36u-pip
-$ pip3.6 install -U pip
-$ pip install -U virtualenv
-$ rm -f /usr/bin/python3 && ln -s /usr/bin/python3.6 /usr/bin/python3
+yum install python3 python3-devel python3-pip
+pip3.6 install -U pip
+pip install -U virtualenv
 ```
 
 **Install required packages for building python libraries from requirements.txt file**
 ```
---> If you use MariaDB ( from MariaDB "upstream" repositorys (10.x) )
-$ yum install gcc MariaDB-devel MariaDB-shared openldap-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel
-
---> Otherwise ( If you use default Centos mariadb (5.5) )
-$ yum install gcc mariadb-devel openldap-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel
-
---> NOTE: I am using MySQL Comunity server as the database backend.
+--> NOTE: I am using MySQL Community server as the database backend.
           So `mysql-community-devel` is required. For MariaDB,
           and PostgreSQL the required package will be different.
 ```
 
+If you use MariaDB ( from [MariaDB repositories](https://mariadb.com/resources/blog/installing-mariadb-10-on-centos-7-rhel-7/) )
+
+```
+yum install gcc MariaDB-devel MariaDB-shared openldap-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel
+```
+
+If you use default Centos mariadb (5.5)
+```
+yum install gcc mariadb-devel openldap-devel xmlsec1-devel xmlsec1-openssl libtool-ltdl-devel
+```
+
+
 **Install yarn to build asset files + Nodejs 10**
 ```
-$ curl -sL https://rpm.nodesource.com/setup_10.x | bash -
-$ curl -sL https://dl.yarnpkg.com/rpm/yarn.repo -o /etc/yum.repos.d/yarn.repo
-$ yum install yarn
+curl -sL https://rpm.nodesource.com/setup_10.x | bash -
+curl -sL https://dl.yarnpkg.com/rpm/yarn.repo -o /etc/yum.repos.d/yarn.repo
+yum install yarn
 ```
 <br>
 
 ## Checkout source code and create virtualenv
-```
---> NOTE: Please adjust `/opt/web/powerdns-admin` to your local web application directory
+NOTE: Please adjust `/opt/web/powerdns-admin` to your local web application directory
 
-$ git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git /opt/web/powerdns-admin
-$ cd /opt/web/powerdns-admin
-$ virtualenv -p python3 flask
+```
+git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git /opt/web/powerdns-admin
+cd /opt/web/powerdns-admin
+virtualenv -p python3 flask
 ```
 
 Activate your python3 environment and install libraries:
 ```
-$ . ./flask/bin/activate
+. ./flask/bin/activate
 (flask) [khanh@localhost powerdns-admin] pip install python-dotenv
 (flask) [khanh@localhost powerdns-admin] pip install -r requirements.txt
 ```
