@@ -36,13 +36,13 @@ _**Note:**_ Please adjust `/opt/web/powerdns-admin` to your local web applicatio
 ```bash
 git clone https://github.com/ngoduykhanh/PowerDNS-Admin.git /opt/web/powerdns-admin
 cd /opt/web/powerdns-admin
-virtualenv -p python3 flask
+python3 -mvenv ./venv
 ```
 
 Activate your python3 environment and install libraries:
 
 ```bash
-source ./flask/bin/activate
+source ./venv/bin/activate
 pip install -r requirements.txt
 ```
 
