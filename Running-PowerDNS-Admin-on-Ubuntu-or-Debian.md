@@ -1,6 +1,6 @@
 ## Install required packages
 
-**Install Python 3 devevelopment package**
+**Install Python 3 development package**
 
 ```bash
 sudo apt install python3-dev
