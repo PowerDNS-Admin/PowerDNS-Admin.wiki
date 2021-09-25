@@ -60,7 +60,7 @@ export FLASK_CONF=../configs/development.py
 
 **Then create the database schema by running:**
 ```
-(flask) [khanh@localhost powerdns-admin] export FLASK_APP=powerdnnsadmin/__init__.py
+(flask) [khanh@localhost powerdns-admin] export FLASK_APP=powerdnsadmin/__init__.py
 (flask) [khanh@localhost powerdns-admin] flask db upgrade
 ```
 
