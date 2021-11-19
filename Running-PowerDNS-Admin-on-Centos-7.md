@@ -78,19 +78,19 @@ export FLASK_CONF=../configs/development.py
 
 **Then create the database schema by running:**
 ```
-(flask) [khanh@localhost powerdns-admin] export FLASK_APP=powerdnsadmin/__init__.py
-(flask) [khanh@localhost powerdns-admin] flask db upgrade
+export FLASK_APP=powerdnsadmin/__init__.py
+flask db upgrade
 ```
 
 **Also, we should generate asset files:**
 ```
-(flask) [khanh@localhost powerdns-admin] yarn install --pure-lockfile
-(flask) [khanh@localhost powerdns-admin] flask assets build
+yarn install --pure-lockfile
+flask assets build
 ```
 
 **Now you can run PowerDNS-Admin by command:**
 ```
-(flask) [khanh@localhost powerdns-admin] ./run.py
+./run.py
 ```
 
 Open your web browser and access to `http://localhost:9191` to visit PowerDNS-Admin web interface. Register an user. The first user will be in Administrator role.
