@@ -14,6 +14,16 @@ sudo apt install -y libmysqlclient-dev libsasl2-dev libldap2-dev libssl-dev libx
 
 _**Note:**_ I am using MySQL Community server as the database backend. So `libmysqlclient-dev` is required. For MariaDB, and PostgreSQL the required package will be difference.
 
+** Install Maria or MySQL (ONLY if not ALREADY installed)**
+```bash
+sudo apt install mariadb-server mariadb-client
+```
+Create database and user using mysql command and entering 
+```bash
+>create database pda;
+>grant all privileges on pda.* TO 'pda'@'localhost' identified by 'YOUT_PASSWORD_HERE';
+>flush privileges;
+```
 **Install NodeJs**
 
 ```bash
@@ -24,7 +34,7 @@ apt install -y nodejs
 **Install yarn to build asset files**
 
 ```bash
-curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+sudo curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
 echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
 sudo apt update -y
 sudo apt install -y yarn
