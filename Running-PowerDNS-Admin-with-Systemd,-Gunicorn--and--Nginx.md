@@ -24,6 +24,19 @@ PrivateTmp=true
 WantedBy=multi-user.target
 ```
 
+Create PowerDNS-Admin config file and make the changes necessary for your use case:
+```
+$ cp /opt/web/powerdns-admin/configs/development.py /opt/web/powerdns-admin/configs/production.py
+$ vim /opt/web/powerdns-admin/configs/production.py
+```
+
+`$ sudo systemctl edit powerdns-admin.service`
+
+```
+[Service]
+Environment="FLASK_CONF=../configs/production.py"
+```
+
 `$ sudo vim /etc/systemd/system/powerdns-admin.socket`
 
 ```
@@ -44,8 +57,6 @@ d /run/powerdns-admin 0755 pdns pdns -
 ```
 
 Then `sudo systemctl daemon-reload; sudo systemctl start powerdns-admin.socket; sudo systemctl enable powerdns-admin.socket` to start the Powerdns-Admin service and make it run on boot.
-
-Please note, for this to work as expected, you have to have your database configuration in `powerdnsadmin/default_config.py` file and FLASK env variables are no longer valid.
 
 ## Sample nginx configuration
 ```
