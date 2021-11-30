@@ -27,7 +27,7 @@ Create database and user using mysql command and entering
 **Install NodeJs**
 
 ```bash
-curl -sL https://deb.nodesource.com/setup_10.x | bash -
+curl -sL https://deb.nodesource.com/setup_14.x | bash -
 apt install -y nodejs
 ```
 
