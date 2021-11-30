@@ -45,9 +45,9 @@ yum install gcc mariadb-devel openldap-devel xmlsec1-devel xmlsec1-openssl libto
 ```
 
 
-**Install yarn to build asset files + Nodejs 10**
+**Install yarn to build asset files + Nodejs 14**
 ```
-curl -sL https://rpm.nodesource.com/setup_10.x | bash -
+curl -sL https://rpm.nodesource.com/setup_14.x | bash -
 curl -sL https://dl.yarnpkg.com/rpm/yarn.repo -o /etc/yum.repos.d/yarn.repo
 yum install yarn
 ```
