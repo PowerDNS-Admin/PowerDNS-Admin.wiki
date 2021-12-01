@@ -24,7 +24,7 @@ PrivateTmp=true
 WantedBy=multi-user.target
 ```
 
-Create PowerDNS-Admin config file and make the changes necessary for your use case:
+Create PowerDNS-Admin config file and make the changes necessary for your use case. Make sure to change `SECRET_KEY` to a long random string that you generated yourself ([see Flask docs](https://flask.palletsprojects.com/en/1.1.x/config/#SECRET_KEY)), do not use the pre-defined one.
 ```
 $ cp /opt/web/powerdns-admin/configs/development.py /opt/web/powerdns-admin/configs/production.py
 $ vim /opt/web/powerdns-admin/configs/production.py
