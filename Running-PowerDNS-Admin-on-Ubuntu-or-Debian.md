@@ -21,7 +21,7 @@ sudo apt install mariadb-server mariadb-client
 Create database and user using mysql command and entering 
 ```bash
 >create database pda;
->grant all privileges on pda.* TO 'pda'@'localhost' identified by 'YOUT_PASSWORD_HERE';
+>grant all privileges on pda.* TO 'pda'@'localhost' identified by 'YOUR_PASSWORD_HERE';
 >flush privileges;
 ```
 **Install NodeJs**
